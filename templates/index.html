@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Printer Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Pattern Printer <span class="highlight">Pro</span></h1>
+            <p>Generate beautiful text patterns instantly</p>
+        </header>
+
+        <main class="glass-panel">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="pattern-type">Pattern Type</label>
+                    <div class="select-wrapper">
+                        <select id="pattern-type">
+                            <option value="pyramid">Pyramid</option>
+                            <option value="reverse_pyramid">Reverse Pyramid</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="right_triangle">Right Triangle</option>
+                            <option value="square">Square</option>
+                            <option value="hollow_square">Hollow Square</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="size">Size: <span id="size-value">5</span></label>
+                    <input type="range" id="size" min="1" max="25" value="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="symbol">Symbol</label>
+                    <input type="text" id="symbol" maxlength="1" value="*" placeholder="*">
+                </div>
+
+                <button id="generate-btn" class="glow-on-hover">Generate Pattern</button>
+            </div>
+
+            <div class="output-container">
+                <div id="loading" class="hidden">Generating...</div>
+                <pre id="pattern-output" class="fade-in">Select options and click Generate!</pre>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
